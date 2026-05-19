@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceGuard AI - Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="dark-theme">
+    <div id="app">
+        <header>
+            <div class="header-left">
+                <a href="../home/index.html" class="back-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    Back
+                </a>
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                        </svg>
+                    </div>
+                    <h1>VoiceGuard AI <span>- Detection</span></h1>
+                </div>
+            </div>
+            <div class="status-badge" id="global-status">
+                <span class="status-dot"></span>
+                <span class="status-text">Shield Active</span>
+            </div>
+        </header>
+
+        <main class="detection-layout">
+            <section class="main-analysis-area">
+                <div class="analysis-card">
+                    <h2>Start Voice Analysis</h2>
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="live">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                            </svg>
+                            Live Recording
+                        </button>
+                        <button class="tab-btn" data-tab="upload">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" y1="3" x2="12" y2="15" />
+                            </svg>
+                            Upload Audio
+                        </button>
+                        <button class="tab-btn" data-tab="url">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                            </svg>
+                            Paste URL
+                        </button>
+                    </div>
+
+                    <div class="tab-content active" id="live-content">
+                        <p class="tab-desc">Record a live conversation or phone call for real-time deepfake detection
+                        </p>
+                        <div class="recording-container">
+                            <button class="record-btn" id="record-trigger">
+                                <div class="pulse-ring"></div>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                                </svg>
+                                <span>Start Recording</span>
+                            </button>
+                            <canvas id="live-visualizer"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="upload-content">
+                        <p class="tab-desc">Upload a pre-recorded audio file for analysis</p>
+                        <div class="upload-dropzone" id="dropzone">
+                            <input type="file" id="file-input" accept="audio/*" hidden>
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" opacity="0.5">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" y1="3" x2="12" y2="15" />
+                            </svg>
+                            <h3>Click to upload or drag and drop</h3>
+                            <p>MP3, WAV, M4A (max 50MB)</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="url-content">
+                        <p class="tab-desc">Paste a URL to an audio file hosted online for analysis</p>
+                        <div class="url-input-group">
+                            <input type="text" id="audio-url" placeholder="https://example.com/audio-file.mp3">
+                            <button id="analyze-url-btn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                                </svg>
+                                Analyze
+                            </button>
+                        </div>
+                        <div class="url-info">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" y1="16" x2="12" y2="12" />
+                                <line x1="12" y1="8" x2="12.01" y2="8" />
+                            </svg>
+                            <div>
+                                <strong>Supported formats:</strong>
+                                <p>MP3, WAV, M4A, OGG - Make sure the URL is publicly accessible</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="analysis-result" class="analysis-result-card hidden">
+                        <div class="result-header">
+                            <div class="result-icon pulse"></div>
+                            <div>
+                                <h3 id="result-title">Analyzing Audio...</h3>
+                                <p id="result-detail">Please wait while we process the biometric signatures.</p>
+                            </div>
+                        </div>
+                        <div class="result-meter">
+                            <div class="meter-bar">
+                                <div id="meter-fill"></div>
+                            </div>
+                            <span id="risk-percentage">0% Risk</span>
+                        </div>
+                    </div>
+
+                    <div id="extra-analysis" class="extra-analysis-grid hidden">
+                        <div class="analysis-sub-card content-analysis">
+                            <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                </svg> 1. Content Analysis</h3>
+                            <div class="detection-items">
+                                <div class="det-item">
+                                    <span class="label">Scam Language:</span>
+                                    <span id="scam-stat" class="status-indicator">Scanning...</span>
+                                </div>
+                                <div class="det-item">
+                                    <span class="label">Threat Patterns:</span>
+                                    <span id="threat-stat" class="status-indicator">Scanning...</span>
+                                </div>
+                                <div class="det-item">
+                                    <span class="label">Social Engineering:</span>
+                                    <span id="social-stat" class="status-indicator">Scanning...</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analysis-sub-card audit-summary">
+                            <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                    <line x1="16" y1="13" x2="8" y2="13" />
+                                    <line x1="16" y1="17" x2="8" y2="17" />
+                                    <polyline points="10 9 9 9 8 9" />
+                                </svg> 2. Audit Summaries (Pitch-Ready)</h3>
+                            <div id="audit-text" class="summary-text">
+                                Analyzing conversational context and intent...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <div class="sidebar-card actions">
+                    <h3>Quick Actions</h3>
+                    <button class="action-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94M22 16.92af... (omitted for brevity)" />
+                        </svg>
+                        Safe Questions
+                    </button>
+                    <button class="action-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        Verify Caller
+                    </button>
+                    <button class="action-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                        View Trusted Voices
+                    </button>
+                </div>
+
+                <div class="sidebar-card contacts">
+                    <h3>Emergency Contacts</h3>
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <div class="contact-info">
+                                <strong>Sarah (Daughter)</strong>
+                                <span>+1 (555) 123-4567</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-info">
+                                <strong>Michael (Son)</strong>
+                                <span>+1 (555) 987-6543</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="manage-btn">Manage Contacts</button>
+                </div>
+
+                <div class="sidebar-card tips">
+                    <h3>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" y1="16" x2="12" y2="12" />
+                            <line x1="12" y1="8" x2="12.01" y2="8" />
+                        </svg>
+                        Safety Tips
+                    </h3>
+                    <ul>
+                        <li>Never share financial info over unexpected calls</li>
+                        <li>Verify caller identity with personal questions</li>
+                        <li>Hang up and call back on known number</li>
+                        <li>Trust your instincts if something feels wrong</li>
+                    </ul>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Modals and Alerts would go here -->
+    </div>
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>
